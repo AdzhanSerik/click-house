@@ -6,7 +6,7 @@ export default function Header() {
     return (
         <header className="">
             <div className="bg-[#F8F8F8] flex justify-between">
-                <div className="p-4 mx-35">
+                <div className="p-4 mx-35 cursor-pointer">
                     <img onClick={() => navigate("/")} src="/header clickhouse.svg" alt="" />
                 </div>
                 <div className="flex p-6 gap-6">
