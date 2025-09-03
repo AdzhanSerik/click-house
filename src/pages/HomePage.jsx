@@ -46,9 +46,9 @@ export default function HomePage() {
 
                 </div>
 
-                <div className="">
+                <div className="relative">
                     {/* Левая стрелка */}
-                    <div className="absolute right-[1060px] top-[420px]" onClick={prevSlide}>
+                    <div className="absolute left-2 top-[50%] " onClick={prevSlide}>
                         <svg className='rotate-180' width="22" height="40" viewBox="0 0 22 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <path d="M1.78467 2.21484L19.8526 20.2828L1.78467 38.3508" stroke="white" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
@@ -56,29 +56,29 @@ export default function HomePage() {
                     </div>
 
                     {/* Правая стрелка */}
-                    <div className="absolute right-[350px] top-[420px]" onClick={nextSlide}>
-                        <svg  width="22" height="40" viewBox="0 0 22 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <div className="absolute right-2 top-[50%]" onClick={nextSlide}>
+                        <svg width="22" height="40" viewBox="0 0 22 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <path d="M1.78467 2.21484L19.8526 20.2828L1.78467 38.3508" stroke="white" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
 
                     </div>
 
                     {/* Точки */}
-                    <div className="absolute top-[650px] right-[630px]">
+                    <div className="absolute bottom-[30px] left-[39%]">
                         <button
                             onClick={() => setCurrent(0)}
                             className={`w-[50px] h-[6px] rounded-full ${current === 0 ? "bg-[#FF9900]" : "bg-black"
                                 }`}
                         ></button>
                     </div>
-                    <div className="absolute top-[650px] right-[690px]">
+                    <div className="absolute bottom-[30px] left-[46%]">
                         <button
                             onClick={() => setCurrent(1)}
                             className={`w-[50px] h-[6px] rounded-full ${current === 1 ? "bg-[#FF9900]" : "bg-black"
                                 }`}
                         ></button>
                     </div>
-                    <div className="absolute top-[650px] right-[750px]">
+                    <div className="absolute bottom-[30px] right-[40.6%]">
                         <button
                             onClick={() => setCurrent(2)}
                             className={`w-[50px] h-[6px] rounded-full ${current === 2 ? "bg-[#FF9900]" : "bg-black"
@@ -88,7 +88,7 @@ export default function HomePage() {
 
                     {/* Картинка */}
                     <div>
-                        <img className='max-w-[786px] max-h-[487px]' src={slides[current]} alt="Slide" />
+                        <img className='object-contain w-[786px] h-[500px]' src={slides[current]} alt="Slide" />
                     </div>
                 </div>
             </header>
@@ -103,7 +103,7 @@ export default function HomePage() {
                 </div>
 
                 {/* ЭТО КАРТОЧКИ */}
-                <div className="grid grid-cols-5 gap-5 p-2">
+                <div className="flex gap-4 flex-wrap justify-center">
                     {Kartochki.map((item, index) => (
                         <div key={index} className="flex flex-col justify-center items-center border border-gray-300 w-[300px] h-[250px]  rounded-3xl shadow hover:shadow-lg transition">
                             <img src={item.img} alt={item.name} className="px-10 object-contain max-h-full max-w-full" />
