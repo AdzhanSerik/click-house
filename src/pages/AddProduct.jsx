@@ -3,6 +3,7 @@ import axios from 'axios';
 
 const AddProduct = () => {
     const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
     const [categoryId, setCategoryId] = useState('');
     const [price, setPrice] = useState('');
     const [image, setImage] = useState(null);
@@ -14,6 +15,7 @@ const AddProduct = () => {
 
         const formData = new FormData();
         formData.append('title', title);
+        formData.append('description', description);
         formData.append('category_id', categoryId);
         formData.append('price', price);
         if (image) {
@@ -30,6 +32,7 @@ const AddProduct = () => {
 
             setMessage(response.data.message);
             setTitle('');
+            setDescription('');
             setCategoryId('');
             setPrice('');
             setImage(null);
@@ -54,6 +57,14 @@ const AddProduct = () => {
                     placeholder="Название товара"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
+                    required
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <input
+                    type="text"
+                    placeholder="Описание товара"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
                     required
                     className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />

@@ -1,10 +1,24 @@
 import Kartochki from '../hooks/Kartochki.json';
 import Skidka from '../hooks/Skidki.json'
-import Nalichii from '../hooks/V Nalichii.json'
 import Popular from '../hooks/Popular.json'
-import { useState } from "react";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 export default function HomePage() {
+    const [products, setProducts] = useState([]);
+    useEffect(() => {
+        axios
+            .get("http://localhost:4000/api/products")
+            .then((response) => {
+                setProducts(response.data);
+            })
+            .catch((error) => {
+                console.error(error);
+            });
+
+    }, [])
+
+
     const slides = ["./HomeImage.svg", "./HomeImage2.svg", "./HomeImage3.svg"];
     const [current, setCurrent] = useState(0);
     const prevSlide = () => {
@@ -179,16 +193,16 @@ export default function HomePage() {
 
 
                 <div className="flex flex-wrap gap-5 justify-center">
-                    {Nalichii.map((item, index) => (
+                    {products.map((item, index) => (
                         <div
                             key={index}
                             className="group relative w-80 bg-white border border-gray-300 rounded-3xl shadow hover:shadow-lg transition-transform transform hover:scale-105 cursor-pointer overflow-hidden"
                         >
                             <div className="w-full h-80 flex items-center justify-center">
                                 <img
-                                    src={item.img}
+                                    src={'http://localhost:4000' + item.image}
                                     alt={item.text}
-                                    className="max-h-full object-contain"
+                                    className="object-cover w-full h-full"
                                 />
                             </div>
 
@@ -199,7 +213,8 @@ export default function HomePage() {
                             )}
 
                             <div className="p-4 flex flex-col gap-2">
-                                <p className="text-lg font-semibold text-gray-800">{item.text}</p>
+                                <p className="text-lg font-semibold text-gray-800">{item.title}</p>
+                                <p className="text-lg font-semibold text-gray-800">{item.description}</p>
 
                                 <div className="flex items-center gap-2">
                                     <span className="text-xl font-bold text-[#FF9900]">{item.price}</span>
