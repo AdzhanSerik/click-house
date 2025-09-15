@@ -4,12 +4,15 @@ import { useState } from "react";
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import HomePage from './pages/HomePage';
+import AddProduct from './pages/AddProduct';
 import Menu from './components/common/Menu';
 import SideBar from './components/SideBar';
+import SignSideBar from './components/SignSideBar';
 import Catalog from './pages/Catalog';
 
 export default function App() {
   const [open, setOpen] = useState(false);
+  const [openSign, setOpenSign] = useState(false);
 
   return (
     <div>
@@ -19,13 +22,15 @@ export default function App() {
       ></div>
 
       <SideBar open={open} onClose={() => setOpen(false)} />
+      <SignSideBar openSign={openSign} onCloseSign={() => setOpenSign(false)} />
 
       <Header />
-      <Menu onOpen={() => setOpen(true)} />
+      <Menu onOpen={() => setOpen(true)} onOpenSign={() => setOpenSign(true)} />
 
       <Routes>
-        <Route path="/" element={<HomePage />}  />
+        <Route path="/" element={<HomePage />} />
         <Route path="/catalog" element={<Catalog />} />
+        <Route path="/addProduct" element={<AddProduct />} />
         <Route path="*" element={<div>404 - Страница не найдена</div>} />
       </Routes>
       <Footer />
