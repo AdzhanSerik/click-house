@@ -6,11 +6,21 @@ import { useEffect, useState } from "react";
 
 export default function HomePage() {
     const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
     useEffect(() => {
         axios
             .get("http://localhost:4000/api/products")
             .then((response) => {
                 setProducts(response.data);
+            })
+            .catch((error) => {
+                console.error(error);
+            });
+
+        axios
+            .get("http://localhost:4000/api2/categories")
+            .then((response) => {
+                setCategories(response.data);
             })
             .catch((error) => {
                 console.error(error);
@@ -118,11 +128,11 @@ export default function HomePage() {
 
                 {/* ЭТО КАРТОЧКИ */}
                 <div className="flex gap-4 flex-wrap justify-center">
-                    {Kartochki.map((item, index) => (
+                    {categories.map((item, index) => (
                         <div key={index} className="flex flex-col justify-center items-center border border-gray-300 w-[300px] h-[250px]  rounded-3xl shadow hover:shadow-lg transition">
-                            <img src={item.img} alt={item.name} className="px-10 object-contain h-[150px] w-full" />
+                            <img src={'http://localhost:4000' + item.image} alt={item.title} className="px-10 object-contain h-[150px] w-full" />
                             <div className='flex items-center'>
-                                <p className="mt-7 text-[18px] font-semibold">{item.name}</p>
+                                <p className="mt-7 text-[18px] font-semibold">{item.title}</p>
                             </div>
 
                         </div>

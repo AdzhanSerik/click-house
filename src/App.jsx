@@ -5,6 +5,7 @@ import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import HomePage from './pages/HomePage';
 import AddProduct from './pages/AddProduct';
+import AddCategory from './pages/AddCategory';
 import Menu from './components/common/Menu';
 import SideBar from './components/SideBar';
 import SignSideBar from './components/SignSideBar';
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/catalog" element={<Catalog />} />
         <Route path="/addProduct" element={<AddProduct />} />
+        <Route path="/addCategory" element={<AddCategory />} />
         <Route path="*" element={<div>404 - Страница не найдена</div>} />
       </Routes>
       <Footer />
